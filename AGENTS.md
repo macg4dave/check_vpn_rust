@@ -184,3 +184,11 @@ local check aliases. These instructions do not install CI enforcement. Do not cl
 hooks, Cargo lint configuration, or CI enforce them unless those mechanisms exist
 and have been verified. Do not recreate intentionally deleted workflows as a side
 effect of following this document.
+
+## Risk-based verification and review evidence
+
+Use the existing verification matrix and DEVELOPING.md. These tiers supplement existing checks; they never waive a required gate or expand authorisation.
+
+Tier 0: documentation/diff review. Tier 1: the affected unit/regression tests and feature matrix. Tier 2: simulated provider and runner workflow, including unknown identity, timeout, malformed responses, fallback, reload, cooldown and dry-run. Tier 3: recovery or service changes require controlled platform-specific verification, with user authorisation for real effects; compare baseline and candidate action decisions, never reboot or restart a production service as a test.
+
+Before implementation, check relevant open issues/PRs when GitHub is available; disclose if unavailable. Keep one logical change per PR; around 400 changed lines is a review signal, not a hard limit. Explain larger reviewable stages first. Review the complete diff, not just green checks. A bug fix needs a regression test that fails before the fix where feasible, and new behaviour needs evidence through its actual entry point. Report source identity, environment, commands, actual pass/fail/ignored/skipped counts where available, missing checks, measured regressions or not measured, and a readiness verdict; never treat skipped or unrun tests as coverage. Disclose the AI tool/model and role. Record durable technical decisions in the existing relevant project documentation, with evidence and rationale; respect all existing privacy and report-retention rules. Do not invent results or claim readiness while required evidence is missing.
